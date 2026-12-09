@@ -4,7 +4,7 @@ TESTFILE    := _testok
 
 # go tools versions
 GOLANGCI=github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.5.0
-gofumpt=mvdan.cc/gofumpt@latest
+gofumpt=tool gofumpt
 govulncheck=golang.org/x/vuln/cmd/govulncheck@latest
 goimports=golang.org/x/tools/cmd/goimports@latest
 
@@ -32,5 +32,5 @@ vulncheck: ## Check for vulnerabilities in dependencies
 .PHONY: fmt
 fmt: ## Formats all go files
 	go mod tidy
-	$(GO) run $(gofumpt) -l -w -extra  .
+	$(GO) $(gofumpt) -l -w -extra  .
 
